@@ -18,6 +18,5 @@ if settings.DEV_TOOLS:
             name='kitchen-sink',
         ),
         path('__reload__/', include('django_browser_reload.urls')),
-        path('', include('django_cotton_gallery.urls')),
         *debug_toolbar_urls(),
     ]

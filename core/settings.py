@@ -70,7 +70,7 @@ MIDDLEWARE = [
 DEV_TOOLS = DEBUG and not TESTING
 
 if DEV_TOOLS:
-    INSTALLED_APPS += ['debug_toolbar', 'django_browser_reload', 'django_cotton_gallery']
+    INSTALLED_APPS += ['debug_toolbar', 'django_browser_reload']
     MIDDLEWARE = [
         'debug_toolbar.middleware.DebugToolbarMiddleware',
         *MIDDLEWARE,

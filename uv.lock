@@ -35,7 +35,6 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "django-browser-reload" },
-    { name = "django-cotton-gallery" },
     { name = "django-debug-toolbar" },
     { name = "pytest-django" },
     { name = "ruff" },
@@ -53,7 +52,6 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "django-browser-reload", specifier = ">=1.21.0" },
-    { name = "django-cotton-gallery", specifier = ">=1.1.0" },
     { name = "django-debug-toolbar", specifier = ">=9.0.0" },
     { name = "pytest-django", specifier = ">=4.14.0" },
     { name = "ruff", specifier = ">=0.17.7" },
@@ -96,19 +94,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/5c/c8/848f62999522d5c30a0abbb840afb91fad0aa67152c6e625942971c944e4/django_cotton-2.10.0.tar.gz", hash = "sha256:1bccaeaa2999776e9abed0ee8527c9ae8395b0420d1967724ad6288152d3fd28", size = 40715, upload-time = "2026-12-07T14:54:50.607Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/77/dd/ed19ac2dfcb7da974659404adc37147ac77da330dc02576d18e8c623aefb/django_cotton-2.10.0-py3-none-any.whl", hash = "sha256:01006d6c1ef6f367522b10d1a02b841015f7f6a598547ef1b44d1d7193b04e49", size = 39716, upload-time = "2026-12-07T14:54:51.456Z" },
-]
-
-[[package]]
-name = "django-cotton-gallery"
-version = "1.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-    { name = "django-cotton" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/56/38/0b9b55c7add9ab9eef67405b4c6699c60d13999f16824af573524e082c8f/django_cotton_gallery-1.1.0.tar.gz", hash = "sha256:ed941ef2da8fdd6acd94114e5968348a7be566cf4d6e0608072976043a0870f6", size = 441218, upload-time = "2026-12-13T13:45:18.913Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fd/10/75e4fa68c517dda5648253c52a1def3397a59942a04591b153e6e44f6ed4/django_cotton_gallery-1.1.0-py3-none-any.whl", hash = "sha256:9a3faa1b0303ec6d46dec6ef280cb8d1161c4a533810ae1561f805a152ed131a", size = 496234, upload-time = "2026-12-13T13:45:16.94Z" },
 ]
 
 [[package]]

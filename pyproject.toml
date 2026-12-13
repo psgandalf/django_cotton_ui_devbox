@@ -15,7 +15,6 @@ dependencies = [
 [dependency-groups]
 dev = [
     "django-browser-reload>=1.21.0",
-    "django-cotton-gallery>=1.1.0",
     "django-debug-toolbar>=9.0.0",
     "pytest-django>=4.14.0",
     "ruff>=0.17.7",
