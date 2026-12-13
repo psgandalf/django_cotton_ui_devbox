@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "cotton-icons>=0.3.0",
     "django>=6.1.4",
     "django-cotton-ui>=0.3.4",
     "django-environ>=0.14.0",

@@ -59,6 +59,26 @@ Doubles as a check that the Tailwind build and Alpine setup work.
         </section>
 
         <section class="space-y-4">
+            <h2 class="text-lg font-semibold">Icons</h2>
+            <p class="text-sm text-muted">
+                From cotton-icons. Size with <code>size-*</code>, colour with <code>text-*</code>.
+                <a href="/icons/" class="text-accent hover:underline">Browse all icons</a>
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+                <c-lucideicon.house class="size-4" />
+                <c-lucideicon.search class="size-5" />
+                <c-lucideicon.settings class="size-6" />
+                <c-lucideicon.bell class="size-6 text-accent" />
+                <c-lucideicon.trash class="size-6 text-red-500" />
+                <c-lucideicon.check class="size-8 text-green-600" stroke-width="3" />
+                <c-heroicon.heart variant="solid" class="size-6 text-red-500" />
+                <c-ui.button variant="primary">
+                    <span class="flex items-center gap-2"><c-lucideicon.plus class="size-4" /> With icon</span>
+                </c-ui.button>
+            </div>
+        </section>
+
+        <section class="space-y-4">
             <h2 class="text-lg font-semibold">Alerts</h2>
             <c-ui.alert variant="info" title="Heads up">This is an informational message.</c-ui.alert>
             <c-ui.alert variant="success" title="Saved">Your changes were stored.</c-ui.alert>

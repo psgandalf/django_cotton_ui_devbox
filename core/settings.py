@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_cotton',
     'django_cotton_ui',
+    'cotton_icons',
     'django_htmx',
     'accounts',
 ]

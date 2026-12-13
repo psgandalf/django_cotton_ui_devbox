@@ -1,0 +1,16 @@
+<c-vars url_name="" />
+{% comment %}
+Sidebar link that highlights itself on the current page.
+
+    <c-app.nav-link url_name="index">
+        <c-lucideicon.house class="size-4" /> Home
+    </c-app.nav-link>
+
+`url_name` is a Django URL name; the link is "current" when it matches the page being shown.
+{% endcomment %}
+{% url url_name as href %}
+{% if request.resolver_match.url_name == url_name %}
+<c-ui.navlist.item href="{{ href }}" current>{{ slot }}</c-ui.navlist.item>
+{% else %}
+<c-ui.navlist.item href="{{ href }}">{{ slot }}</c-ui.navlist.item>
+{% endif %}

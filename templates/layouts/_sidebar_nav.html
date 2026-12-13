@@ -1,0 +1,25 @@
+{% comment %}
+The app's main navigation. Included twice by layouts/app.html: in the desktop
+sidebar and in the mobile menu. Add a page here and it shows up in both.
+The "#" links are placeholders: swap each for <c-app.nav-link url_name="...">.
+{% endcomment %}
+<c-ui.navlist>
+    <c-app.nav-link url_name="index">
+        <c-lucideicon.house class="size-4" /> Home
+    </c-app.nav-link>
+    <c-ui.navlist.item href="#">
+        <c-lucideicon.folder class="size-4" /> Projects
+    </c-ui.navlist.item>
+    <c-ui.navlist.item href="#" badge="3">
+        <c-lucideicon.users class="size-4" /> Team
+    </c-ui.navlist.item>
+
+    <c-ui.navlist.group heading="Account">
+        <c-ui.navlist.item href="#">
+            <c-lucideicon.settings class="size-4" /> Settings
+        </c-ui.navlist.item>
+        <c-ui.navlist.item href="#">
+            <c-lucideicon.life-buoy class="size-4" /> Help
+        </c-ui.navlist.item>
+    </c-ui.navlist.group>
+</c-ui.navlist>

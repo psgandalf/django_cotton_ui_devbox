@@ -21,10 +21,23 @@ wheels = [
 ]
 
 [[package]]
+name = "cotton-icons"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django-cotton" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a9/65/080ac857e2d5094b3f7d319767ff56c25d87fffab0386293ffa310999e2d/cotton_icons-0.3.0.tar.gz", hash = "sha256:14829d6b1fa167b1d493e67a3a5a6e558d972b5bb493cc163a3d962a6e1fe98d", size = 907990, upload-time = "2026-10-14T10:32:33.58Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d0/90/57eca9122cf993392e81ba4bad12e5c005d671c0c0480126363c7dc05a6a/cotton_icons-0.3.0-py3-none-any.whl", hash = "sha256:e3c2ec9fc3542ef34d5f765832c64acd44a20f9c37e62f40ebbf60d501ad899b", size = 4588598, upload-time = "2026-10-14T10:32:35.282Z" },
+]
+
+[[package]]
 name = "cottonui-2027"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "cotton-icons" },
     { name = "django" },
     { name = "django-cotton-ui" },
     { name = "django-environ" },
@@ -42,6 +55,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cotton-icons", specifier = ">=0.3.0" },
     { name = "django", specifier = ">=6.1.4" },
     { name = "django-cotton-ui", specifier = ">=0.3.4" },
     { name = "django-environ", specifier = ">=0.14.0" },

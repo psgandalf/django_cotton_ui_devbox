@@ -1,7 +1,60 @@
-{% extends "_base.html" %}
+{% extends "layouts/app.html" %}
 
-{% block content %}
+{% block title %}Home{% endblock %}
 
-<c-ui.button variant="primary">Primary Button</c-ui.button>
+{% block page %}
+{# space-y-6: 1.5rem between each direct child, top to bottom #}
+<div class="space-y-6">
 
-{% endblock content %}
+    {# Page heading with an action on the right #}
+    <div class="flex items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-semibold tracking-tight">Home</h1>
+            <p class="mt-1 text-sm text-muted">An example page built on the app layout.</p>
+        </div>
+        <c-ui.button variant="primary">
+            <span class="flex items-center gap-2"><c-lucideicon.plus class="size-4" /> New project</span>
+        </c-ui.button>
+    </div>
+
+    {# Card grid: 1 column on phones, 3 from the sm breakpoint up #}
+    <div class="grid gap-4 sm:grid-cols-3">
+        <c-ui.card padding="sm">
+            <div class="flex items-center gap-3">
+                <c-lucideicon.folder class="size-8 text-accent" />
+                <div>
+                    <p class="text-sm text-muted">Projects</p>
+                    <p class="text-xl font-semibold">12</p>
+                </div>
+            </div>
+        </c-ui.card>
+        <c-ui.card padding="sm">
+            <div class="flex items-center gap-3">
+                <c-lucideicon.users class="size-8 text-accent" />
+                <div>
+                    <p class="text-sm text-muted">Team members</p>
+                    <p class="text-xl font-semibold">5</p>
+                </div>
+            </div>
+        </c-ui.card>
+        <c-ui.card padding="sm">
+            <div class="flex items-center gap-3">
+                <c-lucideicon.bell class="size-8 text-accent" />
+                <div>
+                    <p class="text-sm text-muted">Notifications</p>
+                    <p class="text-xl font-semibold">3</p>
+                </div>
+            </div>
+        </c-ui.card>
+    </div>
+
+    <c-ui.card title="Where to go next" subheading="This page is placeholder content.">
+        <p class="text-sm">
+            The layout lives in <code>templates/layouts/app.html</code>, the sidebar links in
+            <code>templates/layouts/_sidebar_nav.html</code>, and the how-to in
+            <code>docs/tailwind-cotton-guide.md</code>.
+        </p>
+    </c-ui.card>
+
+</div>
+{% endblock page %}

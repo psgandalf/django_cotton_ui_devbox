@@ -1,0 +1,58 @@
+{% extends "_base.html" %}
+
+{% comment %}
+App layout: header on top, sidebar on the left, page content, footer at the bottom.
+
+Use it from a page template:
+
+    {% extends "layouts/app.html" %}
+    {% block page %} ...your content... {% endblock %}
+
+How the layout works is explained in docs/tailwind-cotton-guide.md.
+{% endcomment %}
+
+{% block content %}
+{# Outer column: header, middle row, footer stacked. min-h-screen pushes the footer down. #}
+<div class="flex min-h-screen flex-col bg-[var(--color-bg)] text-ink-900 dark:text-ink-100">
+
+    {# Header. c-ui.navbar is sticky, 3.5rem (h-14) tall, and shows a burger menu on small screens. #}
+    <c-ui.navbar>
+        <c-slot name="brand">
+            <a href="{% url 'index' %}" class="flex items-center gap-2 font-semibold">
+                <c-lucideicon.layout-dashboard class="size-5 text-accent" />
+                {% block brand %}Cotton 2027{% endblock %}
+            </a>
+        </c-slot>
+        <c-slot name="actions">
+            <c-ui.mode-toggle />
+            <c-ui.button href="{% url 'admin:index' %}" variant="ghost" size="sm">
+                <span class="flex items-center gap-2"><c-lucideicon.user class="size-4" /> Admin</span>
+            </c-ui.button>
+        </c-slot>
+        {# Small screens: the sidebar is hidden, so the same links go in the burger menu. #}
+        <c-slot name="mobile">{% include "layouts/_sidebar_nav.html" %}</c-slot>
+    </c-ui.navbar>
+
+    {# Middle row: sidebar + page side by side. flex-1 makes this row take all spare height. #}
+    <div class="flex flex-1">
+
+        {# Sidebar: hidden below md, fixed 15rem wide from md up, stays put while the page scrolls. #}
+        <aside class="hidden w-60 shrink-0 border-r border-box-border bg-surface md:block">
+            <div class="sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto p-3">
+                {% include "layouts/_sidebar_nav.html" %}
+            </div>
+        </aside>
+
+        {# Page: flex-1 takes the remaining width; min-w-0 lets wide tables scroll instead of overflowing. #}
+        <main class="min-w-0 flex-1 p-6">
+            <div class="mx-auto max-w-5xl">
+                {% block page %}{% endblock page %}
+            </div>
+        </main>
+    </div>
+
+    <footer class="border-t border-box-border px-6 py-4 text-sm text-muted">
+        {% block footer %}&copy; {% now "Y" %} Cotton 2027{% endblock %}
+    </footer>
+</div>
+{% endblock content %}

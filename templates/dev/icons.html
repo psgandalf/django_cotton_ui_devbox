@@ -1,0 +1,69 @@
+{% extends "_base.html" %}
+
+{% comment %}
+Dev-only icon browser for the cotton-icons package.
+Served at /icons/ when DEV_TOOLS is on (see core/urls.py and core/dev_views.py).
+Search runs on the server through htmx; clicking an icon copies its tag.
+{% endcomment %}
+
+{% block title %}Icons{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[var(--color-bg)] text-ink-900 dark:text-ink-100"
+     x-data="{
+         copied: '',
+         copy(tag) {
+             navigator.clipboard.writeText(tag);
+             this.copied = tag;
+             clearTimeout(this.timer);
+             this.timer = setTimeout(() => this.copied = '', 2000);
+         }
+     }">
+    <div class="mx-auto max-w-6xl space-y-6 px-6 py-10">
+
+        <header class="flex items-start justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-semibold tracking-tight">Icons</h1>
+                <p class="mt-1 text-sm text-muted">Click an icon to copy its tag. Change <code>size-5</code> and add a <code>text-*</code> colour as needed.</p>
+            </div>
+            <c-ui.mode-toggle />
+        </header>
+
+        {# Icon sets: plain links, so each set has its own URL #}
+        <nav class="flex flex-wrap gap-2">
+            {% for key, label in icon_sets.items %}
+                {% if key == icon_set %}
+                <c-ui.button variant="primary" size="sm" href="?set={{ key }}">{{ label }}</c-ui.button>
+                {% else %}
+                <c-ui.button size="sm" href="?set={{ key }}">{{ label }}</c-ui.button>
+                {% endif %}
+            {% endfor %}
+        </nav>
+
+        {# Search: htmx reloads only the grid, 200ms after you stop typing. #}
+        {# The input event bubbles up from the search field to the form. #}
+        <form hx-get="{{ request.path }}"
+              hx-target="#icon-grid"
+              hx-trigger="input delay:200ms, submit"
+              hx-push-url="true">
+            <input type="hidden" name="set" value="{{ icon_set }}">
+            <c-ui.input type="search" name="q" value="{{ query }}" placeholder="Search icons, e.g. arrow left" autofocus>
+                <c-slot name="left_addon"><c-lucideicon.search class="size-4" /></c-slot>
+            </c-ui.input>
+        </form>
+
+        <div id="icon-grid" class="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8">
+            {% include "dev/_icon_grid.html" %}
+        </div>
+    </div>
+
+    {# "Copied" message, bottom centre #}
+    <div x-show="copied" x-cloak x-transition
+         class="fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+        <div class="flex items-center gap-2 rounded-box bg-ink-900 px-4 py-2 text-sm text-white shadow-lg dark:bg-ink-100 dark:text-ink-900">
+            <c-lucideicon.check class="size-4" />
+            Copied <code x-text="copied"></code>
+        </div>
+    </div>
+</div>
+{% endblock content %}

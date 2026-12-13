@@ -4,6 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cotton 2027{% endblock %}</title>
+
+    {# Sets light/dark before the first paint, so the mode toggle never flashes the wrong theme. #}
+    <c-ui.mode-toggle.head />
 
     <!-- Built by `make css` from static/css/input.css (Tailwind + Cotton UI). -->
     <link rel="stylesheet" href="{% static 'css/output.css' %}">

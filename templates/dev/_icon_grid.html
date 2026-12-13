@@ -1,0 +1,32 @@
+{% comment %}
+The icon tiles plus a "Load more" button. Rendered inside the grid in
+dev/icons.html, and on its own for htmx requests (search and load more).
+{% endcomment %}
+{% if page.number == 1 %}
+<p class="col-span-full text-sm text-muted">
+    {{ total }} icon{{ total|pluralize }}{% if query %} matching "{{ query }}"{% endif %}
+</p>
+{% endif %}
+
+{% for name in page %}
+<button type="button"
+        data-tag="&lt;c-{{ icon_set }}.{{ name }} class=&quot;size-5&quot; /&gt;"
+        @click="copy($el.dataset.tag)"
+        title="Copy tag for {{ name }}"
+        class="flex cursor-pointer flex-col items-center gap-2 rounded-box border border-box-border bg-surface p-3 text-ink-700 transition-colors hover:border-accent hover:text-accent focus-ring dark:text-ink-300">
+    <c-component is="{{ icon_set }}.{{ name }}" class="size-6" />
+    <span class="w-full truncate text-center text-xs text-muted">{{ name }}</span>
+</button>
+{% empty %}
+<p class="col-span-full py-10 text-center text-sm text-muted">No icons match "{{ query }}".</p>
+{% endfor %}
+
+{% if page.has_next %}
+<div class="col-span-full flex justify-center pt-2">
+    <c-ui.button hx-get="?set={{ icon_set }}&q={{ query|urlencode }}&page={{ page.next_page_number }}"
+                 hx-target="closest div"
+                 hx-swap="outerHTML">
+        Load more ({{ page.end_index }} of {{ total }})
+    </c-ui.button>
+</div>
+{% endif %}

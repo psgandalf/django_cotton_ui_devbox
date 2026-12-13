@@ -11,7 +11,10 @@ if settings.DEV_TOOLS:
     from debug_toolbar.toolbar import debug_toolbar_urls
     from django.views.generic import TemplateView
 
+    from . import dev_views
+
     urlpatterns += [
+        path('icons/', dev_views.icons, name='icons'),
         path(
             'kitchen-sink/',
             TemplateView.as_view(template_name='dev/kitchen_sink.html'),
