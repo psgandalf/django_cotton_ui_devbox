@@ -1,0 +1,37 @@
+[project]
+name = "cottonui-2027"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1.4",
+    "django-cotton-ui>=0.3.4",
+    "django-environ>=0.14.0",
+    "django-htmx>=1.29.0",
+    "pytailwindcss>=0.4.2",
+]
+
+[dependency-groups]
+dev = [
+    "django-browser-reload>=1.21.0",
+    "django-cotton-gallery>=1.1.0",
+    "django-debug-toolbar>=9.0.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "core.settings"
+python_files = ["tests.py", "test_*.py"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pyupgrade, bugbear, django
+select = ["E", "F", "I", "UP", "B", "DJ"]
+
+[tool.ruff.format]
+quote-style = "single"

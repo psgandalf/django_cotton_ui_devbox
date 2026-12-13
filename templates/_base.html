@@ -1,0 +1,25 @@
+{% load static django_htmx %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Built by `make css` from static/css/input.css (Tailwind + Cotton UI). -->
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+    <!-- htmx 2 (bundled with django-htmx); use version=4 for the htmx 4 beta -->
+    {% htmx_script %}
+</head>
+<body>
+    {% block content %}{% endblock content %}
+
+    <!-- Cotton UI bundle first: it registers components on Alpine's alpine:init event -->
+    <script defer src="{% static 'django_cotton_ui/cotton-ui.min.js' %}"></script>
+
+    <!-- Alpine.js plugins, then Alpine core (deferred scripts run in order) -->
+    <script defer src="{% static 'sources/alpinejs_collapse.min.js' %}"></script>
+    <script defer src="{% static 'sources/alpinejs_focus.min.js' %}"></script>
+    <script defer src="{% static 'sources/alpinejs.min.js' %}"></script>
+</body>
+</html>

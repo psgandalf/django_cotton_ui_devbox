@@ -1,0 +1,18 @@
+// Project settings for Zed: format Python with Ruff on save.
+// Ruff reads its rules (single quotes etc.) from pyproject.toml.
+{
+  "languages": {
+    "Python": {
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": true,
+        "source.fixAll.ruff": true
+      },
+      "formatter": {
+        "language_server": {
+          "name": "ruff"
+        }
+      }
+    }
+  }
+}

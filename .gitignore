@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv
+
+# Local settings and secrets
+.env
+
+# Local database
+db.sqlite3
+
+# Build output (`make css`) and collectstatic
+static/css/output.css
+staticfiles/
+
+# Editors
+.idea/
+.vscode/
