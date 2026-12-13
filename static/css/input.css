@@ -10,10 +10,10 @@
 
 /* Brand: override the kit's tokens with :root / .dark (not @theme). */
 :root {
-    --color-accent: var(--color-teal-500);
-    --color-accent-content: var(--color-teal-600);
+    --color-accent: var(--color-blue-500);
+    --color-accent-content: var(--color-blue-600);
 }
 .dark {
-    --color-accent: var(--color-teal-400);
-    --color-accent-content: var(--color-teal-300);
+    --color-accent: var(--color-blue-400);
+    --color-accent-content: var(--color-blue-300);
 }
