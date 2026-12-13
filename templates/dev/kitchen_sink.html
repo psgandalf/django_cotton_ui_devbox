@@ -1,0 +1,165 @@
+{% extends "_base.html" %}
+
+{% comment %}
+Dev-only overview of Cotton UI components with real content.
+Served at /kitchen-sink/ when DEV_TOOLS is on (see core/urls.py).
+Doubles as a check that the Tailwind build and Alpine setup work.
+{% endcomment %}
+
+{% block content %}
+<div class="min-h-screen bg-[var(--color-bg)] text-ink-900 dark:text-ink-100">
+    <div class="mx-auto max-w-4xl space-y-12 px-6 py-10">
+
+        <header class="flex items-start justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-semibold tracking-tight">Kitchen sink</h1>
+                <p class="mt-1 text-sm text-muted">Cotton UI components rendered with real content.</p>
+            </div>
+            <c-ui.mode-toggle />
+        </header>
+
+        <section class="space-y-4">
+            <h2 class="text-lg font-semibold">Buttons</h2>
+            <div class="flex flex-wrap items-center gap-3">
+                <c-ui.button variant="primary">Primary</c-ui.button>
+                <c-ui.button>Default</c-ui.button>
+                <c-ui.button variant="subtle">Subtle</c-ui.button>
+                <c-ui.button variant="ghost">Ghost</c-ui.button>
+                <c-ui.button variant="text">Text</c-ui.button>
+                <c-ui.button variant="danger">Danger</c-ui.button>
+                <c-ui.button variant="primary" disabled>Disabled</c-ui.button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <c-ui.button variant="primary" size="sm">Small</c-ui.button>
+                <c-ui.button variant="primary" size="md">Medium</c-ui.button>
+                <c-ui.button variant="primary" size="lg">Large</c-ui.button>
+                <c-ui.button href="#forms">Link button</c-ui.button>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <h2 class="text-lg font-semibold">Badges, avatars and status</h2>
+            <div class="flex flex-wrap items-center gap-3">
+                <c-ui.badge>Default</c-ui.badge>
+                <c-ui.badge color="green">Active</c-ui.badge>
+                <c-ui.badge color="amber">Pending</c-ui.badge>
+                <c-ui.badge color="red">Failed</c-ui.badge>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <c-ui.avatar initials="AL" />
+                <c-ui.avatar initials="GH" color="auto" />
+                <c-ui.avatar initials="KJ" color="blue" size="lg" />
+                <c-ui.avatar />
+                <c-ui.spinner />
+                <c-ui.tooltip content="Tooltips need Alpine to be running">
+                    <c-ui.button variant="subtle">Hover me</c-ui.button>
+                </c-ui.tooltip>
+            </div>
+            <c-ui.progress :value="60" />
+        </section>
+
+        <section class="space-y-4">
+            <h2 class="text-lg font-semibold">Alerts</h2>
+            <c-ui.alert variant="info" title="Heads up">This is an informational message.</c-ui.alert>
+            <c-ui.alert variant="success" title="Saved">Your changes were stored.</c-ui.alert>
+            <c-ui.alert variant="warning" title="Check this">Something needs your attention.</c-ui.alert>
+            <c-ui.alert variant="error" title="Failed" dismissible>This one can be dismissed.</c-ui.alert>
+        </section>
+
+        <section class="space-y-4">
+            <h2 class="text-lg font-semibold">Cards and table</h2>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <c-ui.card title="Raised card" subheading="The default variant">
+                    <p class="text-sm">Card body content goes in the default slot.</p>
+                </c-ui.card>
+                <c-ui.card variant="outline" title="Outline card" subheading="Border only">
+                    <p class="text-sm">Useful on surfaces that are already raised.</p>
+                </c-ui.card>
+            </div>
+            <c-ui.card padding="sm">
+                <c-ui.table>
+                    <thead>
+                        <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ada Lovelace</td><td>Admin</td><td><c-ui.badge color="green" size="sm">Active</c-ui.badge></td></tr>
+                        <tr><td>Grace Hopper</td><td>Editor</td><td><c-ui.badge color="amber" size="sm">Invited</c-ui.badge></td></tr>
+                        <tr><td>Katherine Johnson</td><td>Viewer</td><td><c-ui.badge size="sm">Inactive</c-ui.badge></td></tr>
+                    </tbody>
+                </c-ui.table>
+            </c-ui.card>
+        </section>
+
+        <section id="forms" class="space-y-4">
+            <h2 class="text-lg font-semibold">Forms</h2>
+            <c-ui.card>
+                <div class="space-y-5">
+                    <c-ui.input label="Email" name="email" type="email" placeholder="you@example.com"
+                                description="Shown under the label." />
+                    <c-ui.select label="Role" name="role">
+                        <c-ui.select.option value="admin">Admin</c-ui.select.option>
+                        <c-ui.select.option value="editor" selected>Editor</c-ui.select.option>
+                        <c-ui.select.option value="viewer">Viewer</c-ui.select.option>
+                    </c-ui.select>
+                    <c-ui.textarea label="Notes" name="notes" placeholder="Anything else?" rows="3" />
+                    <c-ui.checkbox.group label="Notifications" name="notify" :values="['email']">
+                        <c-ui.checkbox value="email" label="Email" />
+                        <c-ui.checkbox value="sms" label="SMS" />
+                    </c-ui.checkbox.group>
+                    <c-ui.switch label="Marketing emails" name="marketing" inline checked
+                                 description="A switch laid out as a toggle row." />
+                    <c-ui.input label="Disabled" name="locked" value="Read only value" disabled />
+                </div>
+            </c-ui.card>
+        </section>
+
+        <section class="space-y-4">
+            <h2 class="text-lg font-semibold">Interactive (Alpine)</h2>
+            <div class="flex flex-wrap items-center gap-3">
+                <c-ui.dialog>
+                    <c-slot name="trigger">
+                        <c-ui.button variant="primary">Open dialog</c-ui.button>
+                    </c-slot>
+                    <c-slot name="header">
+                        <c-ui.dialog.title>Delete project?</c-ui.dialog.title>
+                        <c-ui.dialog.description>This is a dialog with a title and a description.</c-ui.dialog.description>
+                    </c-slot>
+                    <p class="text-sm">Close it with the X, the Escape key or a click outside.</p>
+                </c-ui.dialog>
+
+                <c-ui.dropdown trigger_text="Dropdown">
+                    <c-ui.dropdown.item href="#forms">Go to forms</c-ui.dropdown.item>
+                    <c-ui.dropdown.item>Rename</c-ui.dropdown.item>
+                    <c-ui.dropdown.separator />
+                    <c-ui.dropdown.item variant="danger">Delete</c-ui.dropdown.item>
+                </c-ui.dropdown>
+            </div>
+
+            <c-ui.tabs>
+                <c-ui.tabs.tab name="Overview">
+                    <p class="text-sm">The first tab is active by default.</p>
+                </c-ui.tabs.tab>
+                <c-ui.tabs.tab name="Activity">
+                    <p class="text-sm">Second tab panel.</p>
+                </c-ui.tabs.tab>
+                <c-ui.tabs.tab name="Settings">
+                    <p class="text-sm">Third tab panel.</p>
+                </c-ui.tabs.tab>
+            </c-ui.tabs>
+
+            <c-ui.accordion>
+                <c-ui.accordion.item header="What is this page?" expanded>
+                    A dev-only overview of the Cotton UI components used in this project.
+                </c-ui.accordion.item>
+                <c-ui.accordion.item header="Why do previews in the gallery look empty?">
+                    The gallery renders each component without content. Here they get real content.
+                </c-ui.accordion.item>
+                <c-ui.accordion.item header="Does the accordion animate?">
+                    Yes, through the Alpine collapse plugin.
+                </c-ui.accordion.item>
+            </c-ui.accordion>
+        </section>
+
+    </div>
+</div>
+{% endblock content %}
