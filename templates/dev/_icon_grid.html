@@ -9,6 +9,7 @@ dev/icons.html, and on its own for htmx requests (search and load more).
 {% endif %}
 
 {% for name in page %}
+{# ui-check: allow, an icon tile is a custom clickable card, not a kit button #}
 <button type="button"
         data-tag="&lt;c-{{ icon_set }}.{{ name }} class=&quot;size-5&quot; /&gt;"
         @click="copy($el.dataset.tag)"

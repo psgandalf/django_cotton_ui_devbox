@@ -25,6 +25,7 @@ test:
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
+	uv run python scripts/check_templates.py
 
 format:
 	uv run ruff check --fix .
